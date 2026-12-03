@@ -56,6 +56,7 @@
     ansible.builtin.git:
       repo: 'https://github.com/its-a-feature/Mythic'
       dest: /opt/mythic
+      version: "{{ ludus_mythic_branch }}"
 
   - name: Build Mythic
     community.general.make:
@@ -75,31 +76,37 @@
     become: yes
 
   - name: Install HTTPX
-    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/httpx -f"
+    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/httpx -f -b {{ ludus_mythic_branch }}"
+    become: yes
+    args:
+      chdir: "/opt/mythic"
+
+  - name: Install Websockets
+    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/websocket -f -b {{ ludus_mythic_branch }}"
     become: yes
     args:
       chdir: "/opt/mythic"
 
   - name: Install SMB
-    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/smb -f"
+    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/smb -f -b {{ ludus_mythic_branch }}"
     become: yes
     args:
       chdir: "/opt/mythic"
 
   - name: Install TCP
-    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/tcp -f"
+    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicC2Profiles/tcp -f -b {{ ludus_mythic_branch }}"
     become: yes
     args:
       chdir: "/opt/mythic"
 
   - name: Install Xenon
-    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicAgents/Xenon -f"
+    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicAgents/Xenon -f -b {{ ludus_mythic_branch }}"
     become: yes
     args:
       chdir: "/opt/mythic"
 
   - name: Install Forge
-    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicAgents/forge -f"
+    ansible.builtin.command: "/opt/mythic/mythic-cli install github https://github.com/MythicAgents/forge -f -b {{ ludus_mythic_branch }}"
     become: yes
     args:
       chdir: "/opt/mythic"

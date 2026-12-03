@@ -1,3 +1,4 @@
 ---
 ludus_install_directory: "/opt/ludus"
 ludus_mythic_admin_password: "password123"
+ludus_mythic_branch: "Mythic-v4.0.0"
