@@ -1,24 +1,4 @@
 
-  - name: Ensure old service has stopped
-    ansible.builtin.command: "systemctl stop mythicteamserver"
-    ignore_errors: true
-    become: true
-
-  - name: Ensure any old mythicteamserver service is disabled
-    ansible.builtin.command: "systemctl disable mythicteamserver"
-    become: true
-    ignore_errors: true
-
-  - name: Reload system manager
-    ansible.builtin.shell: "systemctl daemon-reload && systemctl reset-failed"
-    become: true
-
-  - name: Ensure old system files are gone
-    ansible.builtin.file:
-      path: "/etc/systemd/system/mythicteamserver.service"
-      state: absent
-    become: true
-
   - name: Install for Docker installation
     ansible.builtin.apt:
       name: 
@@ -81,6 +61,13 @@
     community.general.make:
       chdir: /opt/mythic
 
+  - name: Change Default Admin Password
+    ansible.builtin.command: "./mythic-cli config set MYTHIC_ADMIN_PASSWORD {{ ludus_mythic_admin_password }}"
+    become: yes
+    no_log: true
+    args:
+      chdir: "/opt/mythic"
+
   - name: Start Mythic
     ansible.builtin.command: "./mythic-cli start"
     args:
@@ -128,27 +115,6 @@
     become: yes
     args:
       chdir: "/opt/mythic"
-
-  - name: Add System file for Teamserver
-    ansible.builtin.template:
-      src: "mythicteamserver.template"
-      dest: "/etc/systemd/system/mythicteamserver.service"
-
-  - name: Check service file was created
-    ansible.builtin.stat:
-      path: "/etc/systemd/system/mythicteamserver.service"
-
-  - name: Reload Systemd manager
-    ansible.builtin.command: "systemctl daemon-reload"
-    become: yes
-
-  - name: Start Teamserver service
-    ansible.builtin.command: "systemctl start mythicteamserver.service"
-    become: yes
-
-  - name: Enable Teamserver service
-    ansible.builtin.command: "systemctl enable mythicteamserver.service"
-    become: yes
 
   - name: Get Mythic Admin Password
     ansible.builtin.command: "./mythic-cli config get MYTHIC_ADMIN_PASSWORD"
